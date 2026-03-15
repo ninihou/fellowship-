@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Auto Reply Email</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 700px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            margin: 10px 0;
+            padding: 10px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            min-height: 40px;
+            white-space: pre-wrap;
+            font-size: 14px;
+        }
+        label {
+            font-weight: bold;
+        }
+    </style>
+    <script>
+        function sendAutoReply() {
+            const paragraph = document.getElementById('emailInput').value;
+            if (!paragraph.trim()) {
+                alert('Please enter an email paragraph.');
+                return;
+            }
+
+            const data = { "content": paragraph };
+
+            fetch('/api/auto_reply_email/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data),
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('output').innerText = data.reply;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                document.getElementById('output').innerText = 'Error: ' + error;
+            });
+        }
+    </script>
+</head>
+<body>
+    <h1>Welcome to the Auto Reply Email Page</h1>
+
+    <label for="emailInput">Enter Email:</label>
+    <textarea id="emailInput" placeholder="Hi Foo, I have a question regarding my order status. Regards, Bryan."></textarea>
+
+    <button onclick="sendAutoReply()">Submit</button>
+
+    <h3>Auto Reply:</h3>
+    <div id="output">Response will appear here...</div>
+</body>
+</html>
